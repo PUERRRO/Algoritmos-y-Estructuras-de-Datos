@@ -1,0 +1,275 @@
+# Algoritmos-y-Estructuras-de-Datos
+
+
+//Punto1.
+
+using System;
+
+class AlumnoNotasApp
+{
+static void Main()
+{
+Console.Write("¿Cuántos alumnos son?: ");
+int totalAlumnos = int.Parse(Console.ReadLine());
+
+string mejorAlumno = "", peorAlumno = "";
+double mayorProm = -1, menorProm = 999, acumPromedios = 0;
+
+for (int idx = 0; idx < totalAlumnos; idx++)
+{
+Console.Write("Nombre: ");
+string nom = Console.ReadLine();
+
+double tp1 = double.Parse(Console.ReadLine());
+double tp2 = double.Parse(Console.ReadLine());
+double examen = double.Parse(Console.ReadLine());
+double tp3 = double.Parse(Console.ReadLine());
+double presentacion = double.Parse(Console.ReadLine());
+
+double promedio = (tp1 + tp2 + examen + tp3 + presentacion) / 5.0; // promedio de las 5 entregas
+acumPromedios += promedio;
+
+if (promedio > mayorProm)
+{
+mayorProm = promedio;
+mejorAlumno = nom;
+}
+
+if (promedio < menorProm)
+{
+menorProm = promedio;
+peorAlumno = nom;
+}
+}
+
+Console.WriteLine("Mayor nota promedio: " + mejorAlumno + " -> " + mayorProm);
+Console.WriteLine("Menor nota promedio: " + peorAlumno + " -> " + menorProm);
+Console.WriteLine("Promedio del curso: " + (acumPromedios / totalAlumnos));
+}
+}
+
+
+
+
+//Punto2.
+
+using System;
+using System.Collections.Generic;
+
+class ClasificadorNumeros
+{
+static void Main()
+{
+List<int> numerosValidos = new List<int>();
+int cantParPos = 0, cantParResto = 0, cantImparPrimo = 0, cantImparCompuesto = 0;
+
+string dato = "";
+while (dato.ToLower() != "salir")
+{
+Console.Write("Número o 'salir': ");
+dato = Console.ReadLine();
+
+if (dato.ToLower() == "salir") continue; // sale en la próxima evaluación del while
+
+int valor;
+bool esEntero = int.TryParse(dato, out valor);
+
+if (!esEntero)
+{
+Console.WriteLine("Entrada inválida.");
+continue;
+}
+
+numerosValidos.Add(valor);
+
+if (valor % 2 == 0)
+{
+if (valor > 0) cantParPos++;
+else cantParResto++;
+}
+else
+{
+bool primo = true;
+if (valor <= 1) primo = false;
+for (int d = 2; d * d <= valor; d++)
+{
+if (valor % d == 0)
+{
+primo = false;
+break;
+}
+}
+
+if (primo) cantImparPrimo++;
+else cantImparCompuesto++;
+}
+}
+
+Console.WriteLine("Guardados: " + numerosValidos.Count);
+Console.WriteLine("Par positivo: " + cantParPos + " | Par negativo o cero: " + cantParResto);
+Console.WriteLine("Impar primo: " + cantImparPrimo + " | Impar no primo: " + cantImparCompuesto);
+}
+}
+
+
+
+//Punto3.
+using System;
+
+class NumeroALetra
+{
+static void Main()
+{
+char[] letras = {
+'A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ',
+'O','P','Q','R','S','T','U','V','W','X','Y','Z'
+};
+
+int n = 0;
+while (true)
+{
+Console.Write("Ingresá un número (1-27, -1 corta): ");
+n = int.Parse(Console.ReadLine());
+
+if (n == -1) break;
+
+if (n >= 1 && n <= 27)
+{
+char c = letras[n - 1];
+bool vocal = (c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U'); // verifica vocales sin método extra
+
+if (vocal)
+Console.WriteLine("Letra: " + c + " - Es vocal");
+else
+Console.WriteLine("Letra: " + c + " - No es vocal");
+}
+}
+}
+}
+
+
+
+
+//Punto4
+
+using System;
+
+class EncuestaMascotasBA
+{
+static void Main()
+{
+
+int encuestas = 0;
+int totalCaba = 0, totalPba = 0;
+int totalPerros = 0, perrosCabaMayores7 = 0;
+int totalGatos = 0, edadGatosAcum = 0, edadMinGato = 1000, edadMaxGato = -1;
+int conejosComuna7 = 0;
+int sumaTotalEdades = 0;
+
+while (encuestas < 1000)
+{
+Console.Write("Tipo de animal: ");
+string especie = Console.ReadLine().Trim().ToLower();
+
+Console.Write("Edad de la mascota: ");
+int edadMascota = int.Parse(Console.ReadLine());
+
+Console.Write("Jurisdicción (CABA / PBA): ");
+string lugar = Console.ReadLine().Trim().ToUpper();
+
+int numComuna = 0;
+if (lugar == "CABA")
+{
+Console.Write("Número de comuna: ");
+numComuna = int.Parse(Console.ReadLine());
+}
+
+if (edadMascota < 0 || (lugar != "CABA" && lugar != "PBA"))
+{
+Console.WriteLine("Revisá los datos ingresados.");
+continue;
+}
+
+encuestas++;
+sumaTotalEdades += edadMascota;
+
+if (lugar == "CABA") totalCaba++;
+else totalPba++;
+
+if (especie == "perro")
+{
+totalPerros++;
+if (lugar == "CABA" && edadMascota > 7)
+perrosCabaMayores7++;
+}
+
+if (especie == "gato")
+{
+totalGatos++;
+edadGatosAcum += edadMascota;
+if (edadMascota < edadMinGato) edadMinGato = edadMascota;
+if (edadMascota > edadMaxGato) edadMaxGato = edadMascota;
+}
+
+if (especie == "conejo" && lugar == "CABA" && numComuna == 7)
+{
+conejosComuna7++;
+}
+
+Console.WriteLine("Formularios cargados: " + encuestas);
+}
+
+Console.WriteLine("CABA: " + totalCaba + " / PBA: " + totalPba);
+Console.WriteLine("Porcentaje de perros: " + (totalPerros * 100.0 / encuestas) + "%");
+Console.WriteLine("Porcentaje perros en CABA > 7 años: " + (perrosCabaMayores7 * 100.0 / encuestas) + "%");
+
+if (totalGatos > 0)
+{
+Console.WriteLine("Gatos -> Mínima: " + edadMinGato + ", Máxima: " + edadMaxGato + ", Promedio: " + ((double)edadGatosAcum / totalGatos));
+}
+
+Console.WriteLine("Conejos en comuna 7: " + conejosComuna7);
+Console.WriteLine("Promedio de edad general: " + ((double)sumaTotalEdades / encuestas));
+}
+}
+
+
+
+
+//Punto5.1
+
+using System;
+
+class EnviosMedicosCarga
+{
+static void Main()
+{
+const int LOTE = 500;
+string[] idPaquete = new string[LOTE];
+string[] tipoProd = new string[LOTE];
+double[] tempC = new double[LOTE];
+string[] zonaEnvio = new string[LOTE];
+double[] costoEnvio = new double[LOTE];
+
+int pos = 0;
+while (pos < LOTE) // carga secuencial hasta completar el lote
+{
+Console.Write("ID alfanumérico: ");
+idPaquete[pos] = Console.ReadLine();
+
+Console.Write("Tipo (Vacuna / Suero / Insumo): ");
+tipoProd[pos] = Console.ReadLine();
+
+Console.Write("Temperatura en °C: ");
+tempC[pos] = double.Parse(Console.ReadLine());
+
+Console.Write("Destino (Zona Norte / Sur / Este / Oeste): ");
+zonaEnvio[pos] = Console.ReadLine();
+
+Console.Write("Costo del producto: ");
+costoEnvio[pos] = double.Parse(Console.ReadLine());
+
+pos++;
+}
+}
+}
